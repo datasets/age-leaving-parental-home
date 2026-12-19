@@ -1,4 +1,4 @@
-The average age at which young people leave their parents' home in each European country, every year since 2000, for men and women. In 2025 it was 21 in Finland and 31 and a half in Croatia; the EU average, 26, has barely moved in twenty years. From Eurostat, updated annually.
+Young people left their parents' home at 21 in Finland and at 31 and a half in Croatia in 2025; the EU average, 26, has barely moved in twenty years. The average age at which young people leave the parental home in each European country, every year since 2000, for men and women. From Eurostat, updated annually.
 
 ## What stands out
 
