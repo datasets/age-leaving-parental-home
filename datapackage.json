@@ -1,0 +1,193 @@
+{
+  "name": "age-leaving-parental-home",
+  "title": "Age young people leave home in Europe",
+  "description": "The average age at which young people leave their parents' home in each European country, every year since 2000, for men and women. In 2025 it was 21 in Finland and 31 and a half in Croatia; the EU average, 26, has barely moved in twenty years.",
+  "keywords": [
+    "age leaving parental home",
+    "young people living with parents",
+    "eurostat youth",
+    "leaving home age europe",
+    "young adults housing",
+    "household formation"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Source: Eurostat (yth_demo_030).",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Estimated average age of young persons leaving the parental household by sex (yth_demo_030)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/yth_demo_030/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 430,
+    "gate": {
+      "resources": {
+        "ages": {
+          "minRows": 750,
+          "key": [
+            "geo",
+            "year"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/age-leaving-parental-home.csv",
+      "name": "ages",
+      "title": "Average age of leaving the parental home by country, year and sex",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "geo",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "geo",
+            "type": "string",
+            "description": "Eurostat geography code (EL Greece, UK United Kingdom; EU27_2020 and EA21 are aggregates)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or aggregate."
+          },
+          {
+            "name": "average_age",
+            "type": "number",
+            "description": "Estimated average age of young people leaving the parental household, everyone.",
+            "unit": "years"
+          },
+          {
+            "name": "average_age_men",
+            "type": "number",
+            "description": "The same, men.",
+            "unit": "years"
+          },
+          {
+            "name": "average_age_women",
+            "type": "number",
+            "description": "The same, women.",
+            "unit": "years"
+          },
+          {
+            "name": "break_in_series",
+            "type": "boolean",
+            "description": "true where Eurostat flags a break in series for any of the three values that year."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "ranked",
+      "title": "Young people leave home at 21 in Finland and at 31 and a half in Croatia",
+      "description": "Estimated average age of young people leaving the parental household, 2025, by country (Eurostat, from the EU Labour Force Survey). EU average 26.3.",
+      "resources": [
+        "ages"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 560,
+        "transform": [
+          {
+            "filter": "toNumber(datum.year) === 2025 && datum.average_age !== '' && datum.average_age != null && datum.geo !== 'EA21'"
+          },
+          {
+            "calculate": "toNumber(datum.average_age)",
+            "as": "a"
+          },
+          {
+            "calculate": "datum.geo === 'EU27_2020' ? 'EU average' : 'country'",
+            "as": "kind"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 10
+            },
+            "encoding": {
+              "text": {
+                "field": "a",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "a",
+              "op": "max",
+              "order": "ascending"
+            }
+          },
+          "x": {
+            "field": "a",
+            "type": "quantitative",
+            "title": "Average age leaving the parental home (years)"
+          },
+          "color": {
+            "field": "kind",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "country",
+                "EU average"
+              ],
+              "range": [
+                "#111827",
+                "#b91c1c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "title": "Country"
+            },
+            {
+              "field": "a",
+              "title": "Average age",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
