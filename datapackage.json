@@ -158,7 +158,13 @@
           "x": {
             "field": "a",
             "type": "quantitative",
-            "title": "Average age leaving the parental home (years)"
+            "title": "Average age (years)",
+            "scale": {
+              "domain": [
+                0,
+                35
+              ]
+            }
           },
           "color": {
             "field": "kind",
